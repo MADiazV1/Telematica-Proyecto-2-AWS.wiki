@@ -16,7 +16,7 @@ Desplegar la aplicación BookStore en su forma monolítica sobre una máquina vi
 - Se utilizó Amazon EC2 con Amazon Linux 2.
 - Se abrió el puerto 80 (HTTP) y 443 (HTTPS) en el **Security Group**.
 - Se instaló Docker y Docker Compose en la instancia.
-- Se instaló NGINX en la instancia EC2 y se configuró para actuar como proxy inverso hacia la aplicación Flask expuesta en el puerto 5000 del contenedor.
+- NGINX se configuró para actuar como proxy inverso y gestionar los certificados SSL con Certbot.
 
 ### 2. **Descarga y Ejecución de la Imagen desde Docker Hub**
 
@@ -30,17 +30,17 @@ docker push madiazv1/book-store-telematica:latest
 # Creación del contenedor donde expone el puerto 5000 donde esta corriendo la aplicación
 docker run -d --name telematica-contenedor -p 5000:5000 madiazv1/book-store-telematica:latest
 ```
-### 3. **DNS 'mitiendatelematica.store'**
+### 3. **Dominio 'mitiendatelematica.store' en GoDaddy**
 
-- Se adquirio un dominio en Godaddy el cual es 'mitiendatelematica.store'.
-- Se crearon 2 subdominio los cuales van a servir para el resto del proyecto:
+- Se adquirió el dominio mitiendatelematica.store mediante GoDaddy.
+- Se configuraron dos subdominios para facilitar futuros despliegues escalables:
     * `app.mitiendatelematica.store`
     * `www.mitiendatelematica.store`
 
 ### 4. **Configuración del NGNIX**
 
-- Se configuró un bloque server en NGINX para redirigir el tráfico entrante del dominio hacia el backend.
-- Finalmente, se utilizó Certbot para obtener y renovar automáticamente el certificado SSL
+- Se configuró NGINX como proxy inverso para redirigir las peticiones al backend en el contenedor.
+- Certbot se utilizó para emitir y renovar el certificado SSL automáticamente.
 
 ```nginx
 user nginx;
