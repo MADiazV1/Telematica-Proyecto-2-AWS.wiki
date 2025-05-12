@@ -8,7 +8,17 @@ Reestructurar el despliegue monolítico anterior para permitir **escalabilidad h
 
 ## Arquitectura del Nuevo Despliegue
 
-### 1. **Balanceador de Carga (ELB)**
+### 1. **Grupo de seguridad**
+
+- Se creo un grupo de seguridad con las siguientes reglas de entrada:
+    - HTTP:80
+    - HTTPS:433
+    - MYSQL/AURORA:3306
+    - TCP/personalizado:5000 -> Puerto de la aplcación
+
+---
+
+### 2. **Balanceador de Carga (ELB)**
 
 - Se creó un **Elastic Load Balancer (Application Load Balancer)** en AWS.
 - El balanceador distribuye el tráfico entre estas instancias de forma automática.
@@ -27,6 +37,7 @@ Reestructurar el despliegue monolítico anterior para permitir **escalabilidad h
 ### 2. **Instancia EC2 con BookStore**
 
 - Se desplego una instancia EC2 donde esta la aplicación.
+- Se le agrego el grupo de seguridad.
 - Se creo una AMI el cual copia la instancia de la aplicación.
 - Cada instancia ejecuta:
   - Un contenedor Docker con la aplicación Flask.
@@ -35,14 +46,14 @@ Reestructurar el despliegue monolítico anterior para permitir **escalabilidad h
 
 ---
 
-### 2. **Instancias EC2 con base de datos**
+### 3. **Instancias EC2 con base de datos**
 
 - Se desplegó una instancia con mysql para la base de datos.
 - Se creo una base de datos en donde se hará la persistencia de datos de la aplcación.
 
 ---
 
-### 3. **Dominio y Subdominios**
+### 4. **Dominio y Subdominios**
 
 - El dominio `mitiendatelematica.store` fue apuntado al Load Balancer desde GoDaddy.
 - Los subdominios `app.mitiendatelematica.store` y `www.mitiendatelematica.store` también redirigen al ELB.
@@ -50,7 +61,7 @@ Reestructurar el despliegue monolítico anterior para permitir **escalabilidad h
 
 ---
 
-### 4. **Configuración del NGINX en las Instancias**
+### 5. **Configuración del NGINX en las Instancias**
 
 - Cada instancia EC2 ejecuta NGINX como proxy inverso hacia la app Flask que corre en un contenedor Docker.
 - El tráfico entra por el ELB (puerto 443), y llega a cada instancia en el puerto 80.
@@ -101,11 +112,22 @@ http {
     }
 }
 ```
- 
+
+
 ---
 
-### 5. **Arquitectura**
+### 6. **Auto Scaling**
 
+- Se creo un Grupo de auto scaling.
+- Se le agrego la imagen AMI que se creo a partir de la instancia original.
+- Se le habilitó las zonas de disponibilidad del balanceador de carga.
+- Se lo colocó un limite máximo de auto escalamiento de 3 (1-3).
+
+---
+
+### 6. **Arquitectura**
+
+![image](https://github.com/user-attachments/assets/341c1ebb-40f3-4d6a-91e7-a7b50b582dd0)
 
 
 --- 
