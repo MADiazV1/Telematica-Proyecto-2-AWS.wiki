@@ -9,16 +9,29 @@ Desplegar la aplicación BookStore en su forma monolítica sobre una máquina vi
 - Servidor NGINX como proxy inverso hacia la aplicación Flask.
 - Contenedores Docker: uno para la app BookStore y otro para la base de datos MySQL.
 
-## 🛠️ Despliegue en AWS
+## Despliegue en AWS
 
-### 1. **Creación de la Máquina Virtual (EC2)**
+### 1. **Grupo de seguridad**
+
+- Se creo un grupo de seguridad con las siguientes reglas de entrada:
+    - HTTP:80
+    - HTTPS:433
+    - MYSQL/AURORA:3306
+    - TCP/personalizado:5000 -> Puerto de la aplcación
+
+### 2. **Creación de la Máquina Virtual (EC2)**
 
 - Se utilizó Amazon EC2 con Amazon Linux 2.
-- Se abrió el puerto 80 (HTTP) y 443 (HTTPS) en el **Security Group**.
+- Se agrego el **Grupo de seguridad**.
 - Se instaló Docker y Docker Compose en la instancia.
 - NGINX se configuró para actuar como proxy inverso y gestionar los certificados SSL con Certbot.
 
-### 2. **Descarga y Ejecución de la Imagen desde Docker Hub**
+```bash
+sudo systemctl enable nginx
+sudo systemctl enable docker
+```
+
+### 3. **Descarga y Ejecución de la Imagen desde Docker Hub**
 
 - La imagen de la aplicación BookStore fue construida localmente y subida a Docker Hub.
 - En la instancia EC2 se descargó la imagen y se ejecutó el contenedor junto con MySQL mediante `docker-compose`.
@@ -30,14 +43,14 @@ docker push madiazv1/book-store-telematica:latest
 # Creación del contenedor donde expone el puerto 5000 donde esta corriendo la aplicación
 docker run -d --name telematica-contenedor -p 5000:5000 madiazv1/book-store-telematica:latest
 ```
-### 3. **Dominio 'mitiendatelematica.store' en GoDaddy**
+### 4. **Dominio 'mitiendatelematica.store' en GoDaddy**
 
 - Se adquirió el dominio mitiendatelematica.store mediante GoDaddy.
 - Se configuraron dos subdominios para facilitar futuros despliegues escalables:
     * `app.mitiendatelematica.store`
     * `www.mitiendatelematica.store`
 
-### 4. **Configuración del NGNIX**
+### 5. **Configuración del NGNIX**
 
 - Se configuró NGINX como proxy inverso para redirigir las peticiones al backend en el contenedor.
 - Certbot se utilizó para emitir y renovar el certificado SSL automáticamente.
@@ -88,7 +101,7 @@ http {
 }
 ```
 
-### 5. **Arquitectura**
+### 6. **Arquitectura**
 
 ![image](https://github.com/user-attachments/assets/8556be0f-5b7a-4f3e-85eb-d824ccb9907d)
 
