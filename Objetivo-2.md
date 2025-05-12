@@ -11,8 +11,15 @@ Reestructurar el despliegue monolítico anterior para permitir **escalabilidad h
 ### 1. **Balanceador de Carga (ELB)**
 
 - Se creó un **Elastic Load Balancer (Application Load Balancer)** en AWS.
-- Se registraron múltiples instancias EC2 como *targets*.
 - El balanceador distribuye el tráfico entre estas instancias de forma automática.
+- Se habilitan 4 zonas de disponibilidad para el balanceador:
+    - east-1a
+    - east-1b
+    - east-1c
+    - east-1d
+- Se le agregan 2 agentes de escuchas:
+    - HTTP:80
+    - HTTPS:443
 - El certificado SSL fue asociado directamente al ELB para asegurar conexiones HTTPS.
 
 ---
@@ -50,5 +57,55 @@ Reestructurar el despliegue monolítico anterior para permitir **escalabilidad h
 - El certificado SSL está gestionado por el ELB, por lo que NGINX no necesita configuraciones SSL en esta etapa.
 
 ```nginx
+user nginx;
+worker_processes auto;
+pid /run/nginx.pid;
 
+events {
+    worker_connections 1024;
+}
+
+http {
+    include       mime.types;
+    default_type  application/octet-stream;
+
+    sendfile        on;
+    keepalive_timeout 65;
+
+    server {
+        server_name mitiendatelematica.store www.mitiendatelematica.store app.mitiendatelematica.store;
+
+        location / {
+            proxy_pass http://127.0.0.1:5000;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+        }
+
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/mitiendatelematica.store/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/mitiendatelematica.store/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+   }
+   server {
+        listen 80;
+        server_name mitiendatelematica.store www.mitiendatelematica.store app.mitiendatelematica.store;
+
+        location / {
+                proxy_pass http://localhost:5000/;
+                proxy_set_header Host $host;
+                proxy_set_header X_Real_IP $remote_addr;
+        }
+    }
+}
 ```
+ 
+---
+
+### 5. **Arquitectura**
+
+
+
+--- 
