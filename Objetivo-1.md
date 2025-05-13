@@ -43,7 +43,7 @@ sudo systemctl enable docker
 
 ```bash
 # Descargar imagen desde Docker Hub
-docker push madiazv1/book-store-telematica:latest
+docker pull madiazv1/book-store-telematica:latest
 
 # Creación del contenedor donde expone el puerto 5000 donde esta corriendo la aplicación
 docker run -d --name telematica-contenedor -p 5000:5000 madiazv1/book-store-telematica:latest
