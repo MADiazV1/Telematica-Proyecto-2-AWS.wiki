@@ -16,6 +16,9 @@ Reestructurar el despliegue monolítico anterior para permitir **escalabilidad h
     - MYSQL/AURORA:3306
     - TCP/personalizado:5000 -> Puerto de la aplcación
 
+![image](https://github.com/user-attachments/assets/42f96dc6-c8c6-44ee-9e29-6aa98c923c8f)
+
+
 ---
 
 ### 2. **Balanceador de Carga (ELB)**
@@ -32,6 +35,8 @@ Reestructurar el despliegue monolítico anterior para permitir **escalabilidad h
     - HTTPS:443
 - El certificado SSL fue asociado directamente al ELB para asegurar conexiones HTTPS.
 
+![image](https://github.com/user-attachments/assets/8eb22b8c-d389-407c-a3f6-0aa8cb8d02a1)
+
 ---
 
 ### 2. **Instancia EC2 con BookStore**
@@ -44,12 +49,20 @@ Reestructurar el despliegue monolítico anterior para permitir **escalabilidad h
   - Un servidor NGINX para redireccionar tráfico al contenedor.
 - Las instancias se conectan a una misma base de datos.
 
+![image](https://github.com/user-attachments/assets/365b218a-f80f-4b46-841a-1108265a1889)
+
+![image](https://github.com/user-attachments/assets/1c4e26d9-941a-4ae7-a065-c46f07c03542)
+
+
 ---
 
 ### 3. **Instancias EC2 con base de datos**
 
 - Se desplegó una instancia con mysql para la base de datos.
 - Se creo una base de datos en donde se hará la persistencia de datos de la aplcación.
+
+![image](https://github.com/user-attachments/assets/8b3f750f-bb69-49e7-98ea-6bfad28f094c)
+
 
 ---
 
@@ -122,6 +135,8 @@ http {
 - Se le agrego la imagen AMI que se creo a partir de la instancia original.
 - Se le habilitó las zonas de disponibilidad del balanceador de carga.
 - Se lo colocó un limite máximo de auto escalamiento de 3 (1-3).
+
+![image](https://github.com/user-attachments/assets/74ef79b9-93fb-4239-a3dd-a089b2025884)
 
 ---
 
