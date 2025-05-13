@@ -19,12 +19,17 @@ Desplegar la aplicación BookStore en su forma monolítica sobre una máquina vi
     - MYSQL/AURORA:3306
     - TCP/personalizado:5000 -> Puerto de la aplcación
 
+![image](https://github.com/user-attachments/assets/fd94a204-588a-4793-897e-34a6d099e3de)
+
+
 ### 2. **Creación de la Máquina Virtual (EC2)**
 
 - Se utilizó Amazon EC2 con Amazon Linux 2.
 - Se agrego el **Grupo de seguridad**.
 - Se instaló Docker y Docker Compose en la instancia.
 - NGINX se configuró para actuar como proxy inverso y gestionar los certificados SSL con Certbot.
+
+![image](https://github.com/user-attachments/assets/5abea78d-f0c4-4e88-891a-cea62e2b97d5)
 
 ```bash
 sudo systemctl enable nginx
@@ -34,7 +39,7 @@ sudo systemctl enable docker
 ### 3. **Descarga y Ejecución de la Imagen desde Docker Hub**
 
 - La imagen de la aplicación BookStore fue construida localmente y subida a Docker Hub.
-- En la instancia EC2 se descargó la imagen y se ejecutó el contenedor junto con MySQL mediante `docker-compose`.
+- En la instancia EC2 se descargó la imagen y se ejecutó el contenedor.
 
 ```bash
 # Descargar imagen desde Docker Hub
@@ -49,6 +54,9 @@ docker run -d --name telematica-contenedor -p 5000:5000 madiazv1/book-store-tele
 - Se configuraron dos subdominios para facilitar futuros despliegues escalables:
     * `app.mitiendatelematica.store`
     * `www.mitiendatelematica.store`
+
+![image](https://github.com/user-attachments/assets/d07a4fc4-741f-4bde-b3c8-1d63ca704f60)
+
 
 ### 5. **Configuración del NGNIX**
 
