@@ -56,8 +56,6 @@ Reestructurar el despliegue monolítico anterior para permitir **escalabilidad h
 
 ---
 
-```
-
 ### 4. **Descarga y Ejecución de la Imagen desde Docker Hub**
 
 - La imagen de la aplicación BookStore fue construida localmente y subida a Docker Hub.
@@ -68,8 +66,11 @@ Reestructurar el despliegue monolítico anterior para permitir **escalabilidad h
 docker pull madiazv1/book-store-telematica-punto-2
 
 # Creación del contenedor donde expone el puerto 5000 donde esta corriendo la aplicación
-docker run -d --name telematica-contenedor -p 5000:5000 madiazv1/book-store-telematica-punto-2
+docker run -d --name telematica-contenedor-punto-2 -p 5000:5000 madiazv1/book-store-telematica-punto-2
 ```
+
+> [!NOTE]
+> En este caso se uso la misma instancia. Se tiene que apagar el contenedor del Objetivo 1 e iniciar el nuevo contenedor.
 
 ---
 
