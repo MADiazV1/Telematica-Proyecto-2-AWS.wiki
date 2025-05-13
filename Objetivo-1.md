@@ -108,8 +108,12 @@ http {
     }
 }
 ```
+---
 
-### 6. **Arquitectura**
+### 6. **URL**
+- https://www.mitiendatelematica.store/
+---
+### 7. **Arquitectura**
 
 ![image](https://github.com/user-attachments/assets/8556be0f-5b7a-4f3e-85eb-d824ccb9907d)
 
