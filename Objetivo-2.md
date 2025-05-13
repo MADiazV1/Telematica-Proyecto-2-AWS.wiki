@@ -39,7 +39,7 @@ Reestructurar el despliegue monolítico anterior para permitir **escalabilidad h
 
 ---
 
-### 2. **Instancia EC2 con BookStore**
+### 3. **Instancia EC2 con BookStore**
 
 - Se desplego una instancia EC2 donde esta la aplicación.
 - Se le agrego el grupo de seguridad.
@@ -56,9 +56,24 @@ Reestructurar el despliegue monolítico anterior para permitir **escalabilidad h
 
 ---
 
+```
+
+### 4. **Descarga y Ejecución de la Imagen desde Docker Hub**
+
+- La imagen de la aplicación BookStore fue construida localmente y subida a Docker Hub.
+- En la instancia EC2 se descargó la imagen y se ejecutó el contenedor.
+
+```bash
+# Descargar imagen desde Docker Hub
+docker push madiazv1/book-store-telematica:latest
+
+# Creación del contenedor donde expone el puerto 5000 donde esta corriendo la aplicación
+docker run -d --name telematica-contenedor -p 5000:5000 madiazv1/book-store-telematica:latest
+```
+
 ---
 
-### 4. **Instancias EC2 con base de datos**
+### 5. **Instancias EC2 con base de datos**
 
 - Se desplegó una instancia con mysql para la base de datos.
 - Se creo una base de datos en donde se hará la persistencia de datos de la aplcación.
@@ -68,7 +83,7 @@ Reestructurar el despliegue monolítico anterior para permitir **escalabilidad h
 
 ---
 
-### 5. **Dominio y Subdominios**
+### 6. **Dominio y Subdominios**
 
 - El dominio `mitiendatelematica.store` fue apuntado al Load Balancer desde GoDaddy.
 - Los subdominios `app.mitiendatelematica.store` y `www.mitiendatelematica.store` también redirigen al ELB.
@@ -76,7 +91,7 @@ Reestructurar el despliegue monolítico anterior para permitir **escalabilidad h
 
 ---
 
-### 6. **Configuración del NGINX en las Instancias**
+### 7. **Configuración del NGINX en las Instancias**
 
 - Cada instancia EC2 ejecuta NGINX como proxy inverso hacia la app Flask que corre en un contenedor Docker.
 - El tráfico entra por el ELB (puerto 443), y llega a cada instancia en el puerto 80.
@@ -131,7 +146,7 @@ http {
 
 ---
 
-### 7. **Auto Scaling**
+### 8. **Auto Scaling**
 
 - Se creo un Grupo de auto scaling.
 - Se le agrego la imagen AMI que se creo a partir de la instancia original.
@@ -142,7 +157,7 @@ http {
 
 ---
 
-### 8. **Urls**
+### 9. **Urls**
 - http://www.mitiendatelematica.store/
 - http://app.mitiendatelematica.store/
 - https://www.mitiendatelematica.store/
@@ -150,7 +165,7 @@ http {
 
 ---
 
-### 9. **Arquitectura**
+### 10. **Arquitectura**
 
 ![image](https://github.com/user-attachments/assets/341c1ebb-40f3-4d6a-91e7-a7b50b582dd0)
 
