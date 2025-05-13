@@ -56,7 +56,9 @@ Reestructurar el despliegue monolítico anterior para permitir **escalabilidad h
 
 ---
 
-### 3. **Instancias EC2 con base de datos**
+---
+
+### 4. **Instancias EC2 con base de datos**
 
 - Se desplegó una instancia con mysql para la base de datos.
 - Se creo una base de datos en donde se hará la persistencia de datos de la aplcación.
@@ -66,7 +68,7 @@ Reestructurar el despliegue monolítico anterior para permitir **escalabilidad h
 
 ---
 
-### 4. **Dominio y Subdominios**
+### 5. **Dominio y Subdominios**
 
 - El dominio `mitiendatelematica.store` fue apuntado al Load Balancer desde GoDaddy.
 - Los subdominios `app.mitiendatelematica.store` y `www.mitiendatelematica.store` también redirigen al ELB.
@@ -74,7 +76,7 @@ Reestructurar el despliegue monolítico anterior para permitir **escalabilidad h
 
 ---
 
-### 5. **Configuración del NGINX en las Instancias**
+### 6. **Configuración del NGINX en las Instancias**
 
 - Cada instancia EC2 ejecuta NGINX como proxy inverso hacia la app Flask que corre en un contenedor Docker.
 - El tráfico entra por el ELB (puerto 443), y llega a cada instancia en el puerto 80.
@@ -129,7 +131,7 @@ http {
 
 ---
 
-### 6. **Auto Scaling**
+### 7. **Auto Scaling**
 
 - Se creo un Grupo de auto scaling.
 - Se le agrego la imagen AMI que se creo a partir de la instancia original.
@@ -140,7 +142,15 @@ http {
 
 ---
 
-### 6. **Arquitectura**
+### 8. **Urls**
+- http://www.mitiendatelematica.store/
+- http://app.mitiendatelematica.store/
+- https://www.mitiendatelematica.store/
+- https://app.mitiendatelematica.store/
+
+---
+
+### 9. **Arquitectura**
 
 ![image](https://github.com/user-attachments/assets/341c1ebb-40f3-4d6a-91e7-a7b50b582dd0)
 
