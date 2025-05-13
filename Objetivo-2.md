@@ -65,10 +65,10 @@ Reestructurar el despliegue monolítico anterior para permitir **escalabilidad h
 
 ```bash
 # Descargar imagen desde Docker Hub
-docker push madiazv1/book-store-telematica:latest
+docker pull madiazv1/book-store-telematica-punto-2
 
 # Creación del contenedor donde expone el puerto 5000 donde esta corriendo la aplicación
-docker run -d --name telematica-contenedor -p 5000:5000 madiazv1/book-store-telematica:latest
+docker run -d --name telematica-contenedor -p 5000:5000 madiazv1/book-store-telematica-punto-2
 ```
 
 ---
