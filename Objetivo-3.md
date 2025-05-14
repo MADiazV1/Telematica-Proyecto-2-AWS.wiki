@@ -63,8 +63,11 @@ Los servicios se comunican mediante llamadas **HTTP internas**:
 ## 🧰 Arquitectura General del Sistema
 
 ### 📆 Separación por Componentes
+![Captura de pantalla 2025-05-13 220818](https://github.com/user-attachments/assets/6aaebe2e-9a1b-4ab4-a840-4f832fb47365)
+
 
 ### 🔷 Diagrama de Arquitectura
+![image](https://github.com/user-attachments/assets/c8ad5690-fe46-4e41-bfcb-ff8400adc339)
 
 ## ✅ Características que Hacen Esto Microservicios
 
