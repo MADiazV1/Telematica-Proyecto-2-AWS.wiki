@@ -5,9 +5,9 @@
 📘 **BookStore - Proyecto de Tópicos Especiales en Telemática**
 
 Desarrollado por:  
-**Miguel Díaz**
-**Danna Mendoza**
-**Manuela Caro**
+**Miguel Díaz,**
+**Danna Mendoza,**
+**y Manuela Caro**
 
 Semestre: 2025-1
 
